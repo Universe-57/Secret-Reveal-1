@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Reveal Shuffle</title>
+<style>
+  body { font-family: sans-serif; background: black; color: pink; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
+  button { margin: 10px; padding: 15px 25px; font-size: 18px; background: pink; color: black; border: none; border-radius: 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<h2>Click a button to reveal my secret 💌</h2>
+
+<div id="buttonContainer"></div>
+
+<script>
+const buttons = [
+  { text: "Option 1", message: "You Lose! Belat! Si Nica Joy ito 🤪" },
+  { text: "Option 2", message: "Oops! Not this one b!tch! 👀" },
+  { text: "Option 3", message: "I like him! yeah so much! 🌠" } // The real answer
+];
+
+// Function to shuffle array
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+// Function to render buttons
+function renderButtons() {
+  shuffleArray(buttons); // Shuffle buttons
+  const container = document.getElementById("buttonContainer");
+  container.innerHTML = "";
+  
+  buttons.forEach(btn => {
+    const button = document.createElement("button");
+    button.textContent = btn.text;
+    button.onclick = () => alert(btn.message);
+    container.appendChild(button);
+  });
+}
+
+// Initial render
+renderButtons();
+</script>
+
+</body>
+</html>
